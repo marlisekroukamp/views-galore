@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Views Galore · Kleinmond Self-Catering</title>
+  <meta name="description" content="Uninterrupted ocean & mountain views in Kleinmond. Recently renovated beachfront self-catering home — spot dolphins and whales from your bed. Book direct with Fanie and save on fees." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean:   #2C5F7A;
+      --ocean-lt:#4A8FA8;
+      --sand:    #F5EFE6;
+      --sand-dk: #E8DDD0;
+      --stone:   #8B7355;
+      --ink:     #1A1A1A;
+      --white:   #FDFCFA;
+      --accent:  #C4894F;
+      --max:     1200px;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+      --sans:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+    img  { display: block; width: 100%; object-fit: cover; }
+    a    { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      transition: background .35s, box-shadow .35s;
+    }
+    nav.scrolled { background: rgba(253,252,250,.97); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+    .nav-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--white); letter-spacing: .02em; transition: color .3s; }
+    nav.scrolled .nav-logo { color: var(--ocean); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85); transition: color .25s; }
+    nav.scrolled .nav-links a { color: var(--ink); }
+    .nav-links a:hover { color: var(--accent) !important; }
+    .nav-book { background: var(--accent); color: var(--white) !important; padding: .5rem 1.3rem; border-radius: 2px; }
+    .nav-book:hover { background: var(--stone) !important; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: background .3s; }
+    nav.scrolled .hamburger span { background: var(--ink); }
+
+    /* Mobile nav drawer */
+    .mobile-nav { display: none; position: fixed; inset: 0; z-index: 190; background: rgba(253,252,250,.98); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--ink); }
+    .mobile-nav a:hover { color: var(--accent); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero { position: relative; height: 100vh; min-height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: linear-gradient(180deg, #0E2D45 0%, #1B4E6E 20%, #2C7DA0 48%, #8FC5D9 72%, #C8E6F0 82%, #BFD9C8 90%, #7D9E82 100%); }
+    .wave-layer { position: absolute; bottom: 0; left: -10%; right: -10%; height: 220px; animation: wave 8s ease-in-out infinite; }
+    .wave-layer:nth-child(2) { animation-delay: -3s; opacity: .6; height: 180px; }
+    .wave-layer:nth-child(3) { animation-delay: -5s; opacity: .4; height: 150px; }
+    @keyframes wave { 0%,100% { transform: translateX(0) scaleY(1); } 50% { transform: translateX(-3%) scaleY(1.05); } }
+    .foam { position: absolute; inset: 0; pointer-events: none; }
+    .foam span { position: absolute; border-radius: 50%; background: rgba(255,255,255,.15); animation: floatUp var(--dur,6s) var(--del,0s) ease-in-out infinite alternate; }
+    @keyframes floatUp { from { transform: translateY(0) scale(1); opacity: .6; } to { transform: translateY(-40px) scale(1.2); opacity: .15; } }
+    .hero-content { position: relative; z-index: 2; padding: 0 1.5rem; animation: fadeUp .9s .2s both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { font-size: .72rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: rgba(255,255,255,.75); margin-bottom: 1rem; }
+    .hero-title { font-family: var(--serif); font-size: clamp(3.2rem, 8vw, 6.5rem); font-weight: 300; color: var(--white); line-height: 1.05; margin-bottom: 1.2rem; }
+    .hero-title em { font-style: italic; color: #C8E6F0; }
+    .hero-sub { font-size: clamp(.9rem, 2vw, 1.1rem); color: rgba(255,255,255,.8); max-width: 520px; margin: 0 auto 2.5rem; font-weight: 300; }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: var(--white); padding: .85rem 2.2rem; font-size: .82rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; transition: background .25s, transform .2s; display: inline-block; }
+    .btn-primary:hover { background: #B07840; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--white); padding: .85rem 2.2rem; font-size: .82rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.5); border-radius: 2px; cursor: pointer; transition: border-color .25s, background .25s; display: inline-block; }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+    .hero-scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .4rem; color: rgba(255,255,255,.55); font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; }
+    .scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,.35); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background: var(--ocean); color: var(--white); display: flex; justify-content: center; flex-wrap: wrap; }
+    .stat-item { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 3rem; border-right: 1px solid rgba(255,255,255,.15); flex: 1; min-width: 140px; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: #C8E6F0; }
+    .stat-lbl { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-top: .2rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: var(--max); margin: 0 auto; }
+    .section-eyebrow { font-size: .7rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.2rem; }
+    .section-body { font-size: 1rem; color: #555; max-width: 580px; line-height: 1.75; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-main { aspect-ratio: 4/5; border-radius: 3px; overflow: hidden; }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-badge { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--accent); color: var(--white); padding: 1.5rem; border-radius: 3px; text-align: center; font-family: var(--serif); box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+    .badge-num { font-size: 2.2rem; font-weight: 300; line-height: 1; }
+    .badge-txt { font-size: .72rem; letter-spacing: .1em; opacity: .85; margin-top: .25rem; }
+    .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .highlight-pill { display: flex; align-items: center; gap: .6rem; background: var(--sand); padding: .6rem 1rem; border-radius: 2rem; font-size: .82rem; color: var(--stone); font-weight: 500; }
+
+    /* ── GALLERY ── */
+    .gallery-section { background: var(--ink); padding: 5rem 0; }
+    .gallery-header { text-align: center; padding: 0 2rem 3rem; }
+    .gallery-header .section-eyebrow { color: #C8E6F0; }
+    .gallery-header .section-title { color: var(--white); }
+    .gallery-header p { color: rgba(255,255,255,.5); font-size: .88rem; }
+
+    /* Masonry-style grid */
+    .gallery-grid {
+      columns: 4;
+      column-gap: 6px;
+      padding: 0 6px;
+    }
+    .g-thumb {
+      break-inside: avoid;
+      margin-bottom: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .g-thumb img {
+      width: 100%;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .g-thumb:hover img { transform: scale(1.04); }
+    .g-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(44,95,122,.35);
+      opacity: 0; transition: opacity .3s;
+    }
+    .g-thumb:hover::after { opacity: 1; }
+
+    /* View more button */
+    .gallery-toggle { text-align: center; padding: 2.5rem 1rem 0; }
+    .g-hidden { display: none; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.93); align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lb-img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: 2px; }
+    .lb-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 2.5rem; color: rgba(255,255,255,.7); cursor: pointer; background: none; border: none; line-height: 1; transition: color .2s; }
+    .lb-close:hover { color: var(--white); }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); font-size: 2rem; color: rgba(255,255,255,.6); cursor: pointer; background: none; border: none; padding: 1rem; transition: color .2s; }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+    .lb-prev:hover, .lb-next:hover { color: var(--white); }
+    .lb-counter { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.5); font-size: .8rem; letter-spacing: .1em; }
+
+    /* ── AMENITIES ── */
+    .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; background: var(--sand-dk); border: 1px solid var(--sand-dk); border-radius: 3px; overflow: hidden; margin-top: 3rem; }
+    .amenity-card { background: var(--white); padding: 1.8rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: background .25s; }
+    .amenity-card:hover { background: var(--sand); }
+    .amenity-icon { font-size: 1.5rem; flex-shrink: 0; width: 2.2rem; text-align: center; }
+    .amenity-name { font-weight: 500; font-size: .92rem; margin-bottom: .2rem; }
+    .amenity-desc { font-size: .8rem; color: #888; line-height: 1.5; }
+    .power-banner { margin-top: 2rem; background: linear-gradient(135deg, var(--ocean), var(--ocean-lt)); color: var(--white); padding: 2rem 2.5rem; border-radius: 3px; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .power-banner .pb-icon { font-size: 2.5rem; }
+    .power-banner h4 { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; margin-bottom: .3rem; }
+    .power-banner p { font-size: .88rem; opacity: .85; }
+
+    /* ── RATES ── */
+    .rates-section { background: var(--sand); }
+    .rates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .rate-card { background: var(--white); border-radius: 3px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,.06); transition: transform .25s, box-shadow .25s; }
+    .rate-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+    .rate-card.featured { border: 2px solid var(--accent); }
+    .rate-header { padding: 1.5rem 1.8rem; background: var(--sand); }
+    .rate-header.peak { background: var(--ocean); color: var(--white); }
+    .rate-season { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; opacity: .7; margin-bottom: .3rem; }
+    .rate-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; }
+    .rate-body { padding: 1.5rem 1.8rem; }
+    .rate-price { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--ocean); line-height: 1; }
+    .rate-price sup { font-size: 1rem; vertical-align: super; }
+    .rate-per { font-size: .8rem; color: #999; margin-top: .2rem; }
+    .rate-dates { font-size: .82rem; color: #777; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--sand-dk); }
+    .rate-dates strong { color: var(--ink); }
+    .rate-note { font-size: .75rem; color: var(--accent); margin-top: .5rem; font-style: italic; }
+    .rates-footer { margin-top: 2rem; background: var(--white); border-radius: 3px; padding: 1.5rem 2rem; border-left: 3px solid var(--accent); font-size: .88rem; color: #666; line-height: 1.7; }
+    .rates-footer strong { color: var(--ink); }
+
+    /* ── BOOKING ── */
+    .booking-section { background: var(--white); padding: 6rem 2rem; }
+    .booking-layout { display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: start; }
+    .platform-compare { background: var(--sand); border-radius: 3px; overflow: hidden; border: 1px solid var(--sand-dk); margin-top: 2rem; }
+    .platform-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--sand-dk); }
+    .platform-row:last-child { border-bottom: none; }
+    .platform-name { flex: 1; font-weight: 500; font-size: .9rem; }
+    .platform-fee { font-size: .82rem; background: rgba(255,80,80,.08); color: #c44; padding: .25rem .7rem; border-radius: 2rem; }
+    .platform-fee.yours { background: rgba(60,160,100,.1); color: #2a7a4a; }
+    .booking-card { background: var(--white); border-radius: 3px; box-shadow: 0 8px 40px rgba(0,0,0,.12); overflow: hidden; position: sticky; top: 6rem; }
+    .card-header { background: var(--ocean); color: var(--white); padding: 1.8rem 2rem; }
+    .card-header h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; margin-bottom: .25rem; }
+    .card-header p { font-size: .82rem; opacity: .75; }
+    .card-body { padding: 2rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #888; margin-bottom: .4rem; }
+    .form-input { width: 100%; padding: .75rem 1rem; border: 1px solid var(--sand-dk); border-radius: 2px; font-family: var(--sans); font-size: .9rem; background: var(--white); transition: border-color .25s; outline: none; }
+    .form-input:focus { border-color: var(--ocean); }
+    .dates-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .form-submit { width: 100%; background: var(--accent); color: var(--white); padding: 1rem; border: none; border-radius: 2px; font-family: var(--sans); font-size: .85rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; margin-top: .5rem; transition: background .25s; }
+    .form-submit:hover { background: #B07840; }
+    .card-footer { padding: 1rem 2rem 1.5rem; font-size: .75rem; color: #aaa; text-align: center; line-height: 1.5; }
+    .whatsapp-btn { display: flex; align-items: center; justify-content: center; gap: .6rem; background: #25D366; color: var(--white); padding: .85rem; border-radius: 2px; font-size: .85rem; font-weight: 500; margin-top: .75rem; transition: background .25s; }
+    .whatsapp-btn:hover { background: #1da851; }
+
+    /* ── LOCATION ── */
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .map-embed { aspect-ratio: 4/3; border-radius: 3px; overflow: hidden; background: var(--sand-dk); }
+    .map-embed iframe { width: 100%; height: 100%; border: 0; }
+    .distance-list { list-style: none; }
+    .distance-item { display: flex; justify-content: space-between; align-items: center; padding: .85rem 0; border-bottom: 1px solid var(--sand-dk); font-size: .9rem; }
+    .distance-item:last-child { border-bottom: none; }
+    .dist-km { font-family: var(--serif); font-size: 1rem; color: var(--ocean); }
+    .location-callout { margin-top: 2rem; background: var(--sand); padding: 1.5rem; border-left: 3px solid var(--accent); border-radius: 0 3px 3px 0; font-size: .88rem; color: #666; line-height: 1.7; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--sand); }
+    .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+    .score-num { font-family: var(--serif); font-size: 4rem; font-weight: 300; color: var(--ocean); line-height: 1; }
+    .score-stars { color: var(--accent); font-size: 1.2rem; }
+    .score-label { font-size: .8rem; color: #888; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; }
+    .review-card { background: var(--white); padding: 2rem; border-radius: 3px; box-shadow: 0 2px 12px rgba(0,0,0,.05); transition: transform .25s, box-shadow .25s; }
+    .review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+    .review-stars { color: var(--accent); font-size: .9rem; margin-bottom: .75rem; }
+    .review-text { font-family: var(--serif); font-size: 1.05rem; font-style: italic; line-height: 1.7; color: var(--ink); margin-bottom: 1.2rem; }
+    .review-author { font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #aaa; }
+
+    /* ── FAQ ── */
+    .faq-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    details { border-bottom: 1px solid var(--sand-dk); }
+    details:first-child { border-top: 1px solid var(--sand-dk); }
+    summary { padding: 1.2rem 0; font-weight: 500; font-size: .95rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.3rem; font-weight: 300; color: var(--accent); flex-shrink: 0; transition: transform .25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    .faq-answer { padding: 0 0 1.2rem; font-size: .9rem; color: #666; line-height: 1.75; }
+    .faq-cta { background: var(--ocean); color: var(--white); padding: 2.5rem; border-radius: 3px; align-self: start; }
+    .faq-cta h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; margin-bottom: 1rem; }
+    .faq-cta p { font-size: .9rem; opacity: .8; margin-bottom: 1.5rem; line-height: 1.7; }
+    .contact-links { display: flex; flex-direction: column; gap: .75rem; }
+    .contact-link { display: flex; align-items: center; gap: .75rem; color: var(--white); font-size: .9rem; opacity: .85; transition: opacity .25s; }
+    .contact-link:hover { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer { background: #0E1E2A; color: rgba(255,255,255,.6); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: var(--max); margin: 0 auto; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .fb-logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 300; color: var(--white); margin-bottom: .75rem; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 280px; }
+    .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .social-link { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .85rem; transition: border-color .25s, background .25s; }
+    .social-link:hover { border-color: var(--accent); background: rgba(196,137,79,.15); }
+    .footer-col h4 { color: var(--white); font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: .6rem; }
+    .footer-col a { font-size: .85rem; opacity: .6; transition: opacity .25s; }
+    .footer-col a:hover { opacity: 1; }
+    .footer-bottom { max-width: var(--max); margin: 0 auto; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: .75rem; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .gallery-grid { columns: 3; }
+    }
+    @media (max-width: 900px) {
+      .about-grid, .booking-layout, .location-grid, .faq-layout { grid-template-columns: 1fr; }
+      .about-badge { right: 1rem; bottom: -1rem; }
+      .booking-card { position: static; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { columns: 2; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 1.2rem; }
+      .stat-item { padding: 1.2rem 1.5rem; min-width: 120px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { columns: 2; }
+      .dates-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .gallery-grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── MOBILE NAV DRAWER ── -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">×</button>
+  <a href="#about" onclick="closeMobileNav()">The Home</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#amenities" onclick="closeMobileNav()">Amenities</a>
+  <a href="#rates" onclick="closeMobileNav()">Rates</a>
+  <a href="#location" onclick="closeMobileNav()">Location</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#book" onclick="closeMobileNav()" style="color:var(--accent);">Book Direct</a>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Views Galore</a>
+  <ul class="nav-links">
+    <li><a href="#about">The Home</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#rates">Rates</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book" class="nav-book">Book Direct</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <svg class="wave-layer" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="rgba(255,255,255,0.08)" d="M0,80 C360,160 720,0 1080,80 C1260,120 1380,60 1440,80 L1440,200 L0,200 Z"/>
+  </svg>
+  <svg class="wave-layer" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="rgba(255,255,255,0.05)" d="M0,100 C240,40 480,160 720,100 C960,40 1200,140 1440,100 L1440,200 L0,200 Z"/>
+  </svg>
+  <div class="foam">
+    <span style="width:80px;height:80px;left:10%;top:60%;--dur:7s;--del:-1s;"></span>
+    <span style="width:50px;height:50px;left:25%;top:75%;--dur:5s;--del:-2s;"></span>
+    <span style="width:100px;height:100px;left:70%;top:65%;--dur:9s;--del:-4s;"></span>
+    <span style="width:60px;height:60px;left:85%;top:55%;--dur:6s;--del:-2.5s;"></span>
+    <span style="width:40px;height:40px;left:50%;top:80%;--dur:8s;--del:-3s;"></span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Kleinmond · Western Cape · South Africa</p>
+    <h1 class="hero-title">Views <em>Galore</em><br>in Kleinmond</h1>
+    <p class="hero-sub">Wake up to uninterrupted ocean & mountain views. Spot dolphins and whales from your bed in this recently renovated beachfront home.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn-primary">Book Direct &amp; Save</a>
+      <a href="#gallery" class="btn-ghost">See the Photos</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">9.0</span><span class="stat-lbl">Guest Rating</span></div>
+  <div class="stat-item"><span class="stat-num">2</span><span class="stat-lbl">Bedrooms</span></div>
+  <div class="stat-item"><span class="stat-num">6</span><span class="stat-lbl">Max Guests</span></div>
+  <div class="stat-item"><span class="stat-num">0%</span><span class="stat-lbl">Load Shedding</span></div>
+  <div class="stat-item"><span class="stat-num">~95km</span><span class="stat-lbl">From Cape Town</span></div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-main">
+          <img src="https://drive.google.com/uc?export=view&id=1-A0Jg4fvmwdavIpHVI1HMeUEXh9f89sh" alt="Views Galore exterior" loading="lazy" />
+        </div>
+        <div class="about-badge">
+          <div class="badge-num">★ 4.84</div>
+          <div class="badge-txt">Airbnb Rating</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="section-eyebrow">The Home</p>
+        <h2 class="section-title">Your private escape where mountains meet the sea</h2>
+        <p class="section-body">This recently renovated beachfront home sits in a prime location in Kleinmond, offering uninterrupted panoramic views of both the ocean and the Overberg mountains. Watch dolphins and whales glide past from the comfort of your bed — or from the large patio with its outdoor dining table and braai.</p>
+        <p class="section-body" style="margin-top:1rem;">Designed for both relaxation and remote work, the home blends hotel-grade comfort with genuine South African coastal character. It's consistently a favourite for working holidays and return guests throughout the year.</p>
+        <div class="about-highlights">
+          <div class="highlight-pill">🌊 Ocean views from bed</div>
+          <div class="highlight-pill">🏔️ Mountain backdrop</div>
+          <div class="highlight-pill">🐬 Dolphin &amp; whale spotting</div>
+          <div class="highlight-pill">🔋 No load shedding</div>
+          <div class="highlight-pill">📶 Uncapped fast WiFi</div>
+          <div class="highlight-pill">🚗 Free parking</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-eyebrow">Gallery</p>
+    <h2 class="section-title">Inside Views Galore</h2>
+    <p>100 photos — click any image to view full size</p>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- First 24 visible, rest toggled -->
+  </div>
+  <div class="gallery-toggle">
+    <button class="btn-primary" id="galleryToggleBtn" onclick="toggleGallery()">View All 100 Photos</button>
+  </div>
+</section>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">×</button>
+  <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="Gallery photo" />
+  <button class="lb-next" onclick="lbNav(1)">›</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- ── AMENITIES ── -->
+<section id="amenities">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">What's Included</p>
+      <h2 class="section-title">Everything you need for a perfect stay</h2>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card reveal"><span class="amenity-icon">⚡</span><div><div class="amenity-name">No Load Shedding</div><div class="amenity-desc">3kVA inverter + 7kVA battery. Your power stays on, always.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-1"><span class="amenity-icon">📶</span><div><div class="amenity-name">Uncapped Fast WiFi</div><div class="amenity-desc">High-speed fibre internet — ideal for remote work.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-2"><span class="amenity-icon">🍳</span><div><div class="amenity-name">Fully Equipped Kitchen</div><div class="amenity-desc">Open-plan kitchen with all appliances, dining and living area.</div></div></div>
+      <div class="amenity-card reveal"><span class="amenity-icon">🛏️</span><div><div class="amenity-name">2 Bedrooms</div><div class="amenity-desc">Master: double bed with ocean view. Second: double + bunk beds for children.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-1"><span class="amenity-icon">🚿</span><div><div class="amenity-name">Full Bathroom + Extra WC</div><div class="amenity-desc">Full bath with tub &amp; shower, plus a separate half bathroom.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-2"><span class="amenity-icon">🔥</span><div><div class="amenity-name">Braai Facilities</div><div class="amenity-desc">Large braai on the ocean-view patio with outdoor dining table.</div></div></div>
+      <div class="amenity-card reveal"><span class="amenity-icon">📺</span><div><div class="amenity-name">Smart TV</div><div class="amenity-desc">Netflix &amp; Disney+ included. Connect your own streaming apps.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-1"><span class="amenity-icon">🧺</span><div><div class="amenity-name">Laundry</div><div class="amenity-desc">Washing machine &amp; tumble dryer + private outdoor drying area.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-2"><span class="amenity-icon">🛡️</span><div><div class="amenity-name">Security Alarm</div><div class="amenity-desc">Property secured with alarm for your peace of mind.</div></div></div>
+      <div class="amenity-card reveal"><span class="amenity-icon">🅿️</span><div><div class="amenity-name">Free Off-Street Parking</div><div class="amenity-desc">Private parking with dedicated space.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-1"><span class="amenity-icon">🚪</span><div><div class="amenity-name">Private Entrance</div><div class="amenity-desc">Completely private access — your own home away from home.</div></div></div>
+      <div class="amenity-card reveal reveal-delay-2"><span class="amenity-icon">🛁</span><div><div class="amenity-name">Hotel-Grade Linen</div><div class="amenity-desc">Premium bedding, linen and towels for all guests.</div></div></div>
+      <div class="amenity-card reveal"><span class="amenity-icon">🌊</span><div><div class="amenity-name">Outdoor Shower</div><div class="amenity-desc">Rinse off after beach walks — no sandy floors!</div></div></div>
+      <div class="amenity-card reveal reveal-delay-1"><span class="amenity-icon">🐋</span><div><div class="amenity-name">Whale &amp; Dolphin Spotting</div><div class="amenity-desc">Spot marine life right from the patio or bedroom window.</div></div></div>
+    </div>
+    <div class="power-banner reveal" style="margin-top:2rem;">
+      <span class="pb-icon">⚡</span>
+      <div>
+        <h4>Never worry about load shedding</h4>
+        <p>3kVA inverter with a 7kVA battery system keeps the entire home powered throughout any outage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RATES ── -->
+<section class="rates-section" id="rates">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Rates</p>
+      <h2 class="section-title">Seasonal pricing</h2>
+      <p class="section-body">All rates are per night and include all amenities. Minimum stay may apply during peak periods. Book direct for the best price — no platform fees.</p>
+    </div>
+    <div class="rates-grid">
+      <div class="rate-card reveal">
+        <div class="rate-header">
+          <div class="rate-season">Low Season</div>
+          <div class="rate-name">Winter Escape</div>
+        </div>
+        <div class="rate-body">
+          <div class="rate-price"><sup>R</sup><!-- RATE_LOW --></div>
+          <div class="rate-per">per night · up to 4 guests</div>
+          <div class="rate-dates"><strong>May – August</strong><br>Excluding school holidays</div>
+          <div class="rate-note">Perfect for remote work stays</div>
+        </div>
+      </div>
+      <div class="rate-card featured reveal reveal-delay-1">
+        <div class="rate-header">
+          <div class="rate-season">Mid Season</div>
+          <div class="rate-name">Shoulder &amp; Spring</div>
+        </div>
+        <div class="rate-body">
+          <div class="rate-price"><sup>R</sup><!-- RATE_MID --></div>
+          <div class="rate-per">per night · up to 4 guests</div>
+          <div class="rate-dates"><strong>Sep – Oct &amp; Mar – Apr</strong><br>Whale season in Hermanus</div>
+          <div class="rate-note">Ideal weather &amp; fewer crowds</div>
+        </div>
+      </div>
+      <div class="rate-card reveal reveal-delay-2">
+        <div class="rate-header peak">
+          <div class="rate-season" style="color:rgba(255,255,255,.7);">Peak Season</div>
+          <div class="rate-name">Summer &amp; Holidays</div>
+        </div>
+        <div class="rate-body">
+          <div class="rate-price"><sup>R</sup><!-- RATE_PEAK --></div>
+          <div class="rate-per">per night · up to 4 guests</div>
+          <div class="rate-dates"><strong>Nov – Feb &amp; school holidays</strong><br>Incl. Christmas &amp; New Year</div>
+          <div class="rate-note">Minimum 3 nights over peak</div>
+        </div>
+      </div>
+    </div>
+    <div class="rates-footer reveal">
+      <strong>Additional guests:</strong> A small surcharge applies for 5–6 guests. <strong>Longer stays:</strong> Weekly rates available on request — great value for working holidays. <strong>Contact Fanie</strong> directly for exact pricing for your dates: <a href="mailto:sapk@mweb.co.za" style="color:var(--accent);">sapk@mweb.co.za</a> or <a href="https://wa.me/27823359052" style="color:var(--accent);">WhatsApp 082 335 9052</a>.
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section class="booking-section" id="book">
+  <div class="container">
+    <div class="booking-layout">
+      <div class="booking-info">
+        <p class="section-eyebrow reveal">Book Direct</p>
+        <h2 class="section-title reveal">Skip the fees.<br>Book straight with Fanie.</h2>
+        <p class="section-body reveal">Booking directly means you get a better price and Fanie earns more — a genuine win-win. No platform fees, no hidden charges. Quick response guaranteed.</p>
+
+        <div class="platform-compare reveal" style="margin-top:2rem;">
+          <div class="platform-row">
+            <div class="platform-name">🏠 Airbnb</div>
+            <span class="platform-fee">+14% guest service fee</span>
+          </div>
+          <div class="platform-row">
+            <div class="platform-name">🔵 Booking.com</div>
+            <span class="platform-fee">+15% markup</span>
+          </div>
+          <div class="platform-row">
+            <div class="platform-name">✅ Book Direct (this site)</div>
+            <span class="platform-fee yours">No fees — best price!</span>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;" class="reveal">
+          <p style="font-size:.85rem; color:#888; margin-bottom:1rem;">Still prefer a platform? No problem:</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="https://www.airbnb.co.za/rooms/1412434407060946549" target="_blank" class="btn-ghost" style="color:var(--ink); border-color:var(--sand-dk); font-size:.75rem; padding:.6rem 1.2rem;">View on Airbnb</a>
+            <a href="https://www.booking.com/hotel/za/views-galore-in-kleinmond.html" target="_blank" class="btn-ghost" style="color:var(--ink); border-color:var(--sand-dk); font-size:.75rem; padding:.6rem 1.2rem;">View on Booking.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-card reveal reveal-delay-1">
+        <div class="card-header">
+          <h3>Request a Booking</h3>
+          <p>Fanie responds within a few hours</p>
+        </div>
+        <div class="card-body">
+          <form id="bookingForm" onsubmit="handleBooking(event)">
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name</label>
+              <input class="form-input" type="text" id="name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">WhatsApp / Phone</label>
+              <input class="form-input" type="tel" id="phone" placeholder="+27 ..." />
+            </div>
+            <div class="dates-row">
+              <div class="form-group">
+                <label class="form-label" for="checkin">Check-In</label>
+                <input class="form-input" type="date" id="checkin" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="checkout">Check-Out</label>
+                <input class="form-input" type="date" id="checkout" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="guests">Number of Guests</label>
+              <select class="form-input" id="guests">
+                <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+                <option>4 guests</option><option>5 guests</option><option>6 guests (max)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Message (optional)</label>
+              <textarea class="form-input" id="message" rows="2" placeholder="Any special requests or questions..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Booking Request</button>
+          </form>
+          <a href="https://wa.me/27823359052?text=Hi%20Fanie%2C%20I%20would%20like%20to%20enquire%20about%20booking%20Views%20Galore%20in%20Kleinmond." class="whatsapp-btn" target="_blank">
+            💬 WhatsApp Fanie Directly
+          </a>
+          <div id="bookingSuccess" style="display:none; text-align:center; padding:1rem 0;">
+            <div style="font-size:2.5rem; margin-bottom:.5rem;">🎉</div>
+            <p style="font-weight:500; color:var(--ocean); font-size:1.1rem;">Booking request sent!</p>
+            <p style="font-size:.85rem; color:#888; margin-top:.5rem;">Fanie will be in touch shortly to confirm your dates.</p>
+          </div>
+        </div>
+        <div class="card-footer">🔒 No payment required to submit. Fanie will confirm availability and send payment details directly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOCATION ── -->
+<section id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="reveal">
+        <p class="section-eyebrow">Location</p>
+        <h2 class="section-title">Kleinmond, Western Cape</h2>
+        <p style="color:#666; font-size:.9rem; margin-bottom:1.5rem; line-height:1.7;">Nestled in the Kogelberg Biosphere Reserve — a UNESCO-recognised area of outstanding natural beauty. Kleinmond is the ideal base for whale watching, hiking, golf and coastal exploration.</p>
+        <ul class="distance-list">
+          <li class="distance-item"><span>🏖️ Kleinmond Beach</span><span class="dist-km">Walking distance</span></li>
+          <li class="distance-item"><span>⛳ Kleinmond Golf Course</span><span class="dist-km">~4 km</span></li>
+          <li class="distance-item"><span>🐋 Hermanus (whale watching)</span><span class="dist-km">~35 km</span></li>
+          <li class="distance-item"><span>🏙️ Cape Town City Centre</span><span class="dist-km">~95 km</span></li>
+          <li class="distance-item"><span>✈️ Cape Town International Airport</span><span class="dist-km">~84 km</span></li>
+          <li class="distance-item"><span>🌿 Kogelberg Nature Reserve</span><span class="dist-km">Nearby</span></li>
+          <li class="distance-item"><span>🏡 Arabella Country Estate</span><span class="dist-km">Close by</span></li>
+          <li class="distance-item"><span>🌊 Palmiet Lagoon &amp; Beach</span><span class="dist-km">Short drive</span></li>
+        </ul>
+        <div class="location-callout">
+          <strong>Scenic route tip:</strong> Take the R44 via Clarence Drive through Rooi Els, Pringle Bay and Betty's Bay to Kleinmond — one of the most breathtaking coastal drives in South Africa.
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="map-embed">
+          <!-- Embed a real Google Maps iframe here — replace with your actual embed URL -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.5!2d19.035!3d-34.342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcd9a7de91b1b1b%3A0x0!2sKleinmond%2C+Western+Cape!5e0!3m2!1sen!2sza!4v1"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Kleinmond map"></iframe>
+        </div>
+        <p style="font-size:.78rem; color:#bbb; text-align:center; margin-top:.75rem;">Replace the iframe src with your specific Google Maps embed link for exact location</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div>
+        <p class="section-eyebrow">Guest Reviews</p>
+        <h2 class="section-title" style="margin-bottom:0;">What guests say</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="score-num">9.0</div>
+        <div>
+          <div class="score-stars">★★★★★</div>
+          <div class="score-label">Booking.com average</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"We had views and rainbows galore! It was like Kleinmond was trying to show off. We had a beautiful breakaway weekend — peaceful!"</p>
+        <div class="review-author">— Verified Guest · Booking.com</div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The location is perfect. The view is fabulous. The flat is well equipped. The shower is one of the best. The beds are comfortable."</p>
+        <div class="review-author">— Verified Guest · Booking.com</div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Views Galore is a jewel. Fanie was extremely friendly and really made us feel welcome. This stunning house will be my safe haven when I want to run away from the city."</p>
+        <div class="review-author">— Verified Guest · Booking.com</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"On arrival we were welcomed very friendly by the host. An excellent host who made us feel very welcome. Easy check-in and a beautiful property."</p>
+        <div class="review-author">— Verified Guest · Booking.com</div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Super fast WiFi, no load shedding and those incredible views — the perfect working holiday. Already planning my next stay."</p>
+        <div class="review-author">— Verified Guest · Airbnb</div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Location was perfect, nice view to the ocean, very quiet. A great place to escape and recharge. Will definitely be coming back."</p>
+        <div class="review-author">— Verified Guest · Booking.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="container">
+    <p class="section-eyebrow reveal">FAQ</p>
+    <h2 class="section-title reveal" style="margin-bottom:3rem;">Common questions</h2>
+    <div class="faq-layout">
+      <div class="reveal">
+        <details><summary>How do I book directly?</summary><p class="faq-answer">Fill in the booking request form above or WhatsApp Fanie on 082 335 9052. He'll confirm availability promptly and send payment details directly — no platform fees apply.</p></details>
+        <details><summary>What are the check-in and check-out times?</summary><p class="faq-answer">Standard check-in is from 14:00 and check-out by 10:00. Early/late arrangements can often be accommodated — just ask when booking.</p></details>
+        <details><summary>Is there really no load shedding?</summary><p class="faq-answer">Yes! The property has a 3kVA inverter and 7kVA battery system. You will not experience any power interruptions during your stay, regardless of Eskom's schedule.</p></details>
+        <details><summary>Is the property pet friendly?</summary><p class="faq-answer">Please enquire when booking. Fanie considers pet requests on a case-by-case basis depending on the animal.</p></details>
+        <details><summary>How many guests can the property sleep?</summary><p class="faq-answer">Up to 6 guests. The master bedroom has a double bed with ocean view, and the second bedroom has a double bed plus bunk beds (suitable for children).</p></details>
+        <details><summary>Can I work remotely from the property?</summary><p class="faq-answer">Absolutely — it's one of the most popular uses! Uncapped high-speed fibre, reliable backup power, and those views make it an extraordinary remote office.</p></details>
+        <details><summary>Are beach towels and linen provided?</summary><p class="faq-answer">Hotel-grade bedding, linen and bathroom towels are all included. Please bring your own beach towels.</p></details>
+        <details><summary>What is the cancellation policy?</summary><p class="faq-answer">Flexible cancellation terms apply when booking direct. Full details are confirmed when Fanie accepts your booking request.</p></details>
+      </div>
+      <div class="faq-cta reveal reveal-delay-1">
+        <h3>Still have questions?</h3>
+        <p>Fanie is always happy to help — WhatsApp is the quickest way to get a response, or drop an email and he'll be in touch.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/27823359052?text=Hi%20Fanie%2C%20I%20have%20a%20question%20about%20Views%20Galore%20Kleinmond." class="contact-link">
+            <span>💬</span> WhatsApp: 082 335 9052
+          </a>
+          <a href="mailto:sapk@mweb.co.za" class="contact-link">
+            <span>✉️</span> sapk@mweb.co.za
+          </a>
+          <a href="tel:+27823359052" class="contact-link">
+            <span>📞</span> 082 335 9052
+          </a>
+        </div>
+        <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.15);">
+          <p style="font-size:.78rem; opacity:.6; margin-bottom:1rem;">Also available on</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="https://www.airbnb.co.za/rooms/1412434407060946549" target="_blank" style="font-size:.8rem; padding:.4rem 1rem; border:1px solid rgba(255,255,255,.3); border-radius:2rem; color:rgba(255,255,255,.8);">Airbnb</a>
+            <a href="https://www.booking.com/hotel/za/views-galore-in-kleinmond.html" target="_blank" style="font-size:.8rem; padding:.4rem 1rem; border:1px solid rgba(255,255,255,.3); border-radius:2rem; color:rgba(255,255,255,.8);">Booking.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="fb-logo">Views Galore</div>
+      <p>A recently renovated beachfront self-catering home in Kleinmond, Western Cape — where the ocean meets the Overberg mountains.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Facebook" aria-label="Facebook">f</a>
+        <a href="#" class="social-link" title="Instagram" aria-label="Instagram">✦</a>
+        <a href="https://wa.me/27823359052" class="social-link" title="WhatsApp" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">The Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#book">Book Direct</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Fanie</h4>
+      <ul>
+        <li><a href="mailto:sapk@mweb.co.za">sapk@mweb.co.za</a></li>
+        <li><a href="https://wa.me/27823359052">WhatsApp: 082 335 9052</a></li>
+        <li><a href="tel:+27823359052">082 335 9052</a></li>
+        <li><a href="https://www.airbnb.co.za/rooms/1412434407060946549" target="_blank">View on Airbnb</a></li>
+        <li><a href="https://www.booking.com/hotel/za/views-galore-in-kleinmond.html" target="_blank">View on Booking.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Views Galore · Kleinmond · All rights reserved</span>
+    <span>Book direct &amp; save 🌊</span>
+  </div>
+</footer>
+
+<script>
+  // ── All 100 Google Drive photo IDs
+  const photoIds = [
+    "1-A0Jg4fvmwdavIpHVI1HMeUEXh9f89sh","1-_hsCkuykI_ln6l0OGXbEDXet8fM1haQ",
+    "109TPIiNRekk-7oNnJqZirheaDkqT2txG","10DHyKMO8pm_GQAhEr3KeZTJC9zOs8qbL",
+    "10ZXXqJRZnchrtRNauNJpql0il7o2b5cO","11PhFYusccPCsk8HWo5AYKduJGqIpACk6",
+    "11TzYx6clvBPwMFLAuKITN0GLWjWHT6ZC","11qn1uZCuI0_URDHl3APR05vLX4DgoZlA",
+    "1234k7Cx6xURJTeMHMvzLRQL2Wfw5eVaW","12X-i6qOA4nRYw0OFW2DmhYGofKfq_dfx",
+    "12bbrm7XpI2kvp_uBXUx1s8SHq4BweQc6","12fxUZpzfsdch8WgHTo__ed1vveQpeRc6",
+    "13DNlPrw0be-lToA5Y4Hmld2agadO3k6i","13Jo4jfV2wa6sGCmJbwxd0uUAjXpxUuaD",
+    "13gIofTMzTIbl7sii1yDj2ssukVoZNjlu","15DO7D-z4AytRF9asMd8MfM31acVzaHsR",
+    "15hOAHD87Pmfg6C3uiwtYKCaEkKda6fhL","15hT8qCu-2KexCNNAOOKRTZXPhQsA8NmS",
+    "15xVFgtvycIGzGRKDqLUgAJu4KlhGga4S","16FCC4e6_9vvDey4H_UkvwUYHzh94cm-X",
+    "16HnQ2LgZK0fERRjXkseXh9BWg8hAdlsX","172eo7RihqJGVBZGXXhsPaQ-50OCl-T1g",
+    "173NekDMy5w9M_Bv7-5iSyBOBLFZtxJ58","17giDIbdZczJj_XgnqpqY8dIlTXMzMyQH",
+    "17jeJIWRq5pH1PGrs8LjxdPB0cey5P9eR","1863MdolnbD0pseNcHx5y_dPcdR9Xdjpn",
+    "1B76HfW6Ckm8u7cYLLP0Qc1oq-guyWIu_","1CBJR_k_Iv4Fl0QTPQc32hn5CCDLNTvAe",
+    "1CFZs_WhkQ6-dPozlgHl37vtQ4bFZCsZa","1CK2_fZWxYXCtsA3NR8Q6H1UL5WFx6U_J",
+    "1CR5_iJV9QWcLrlND-ijnjypdzePCieUy","1CZUp0SvFdu_jjR-YWNHmus1OIRoncW12",
+    "1Ch7e7NwF7wSzyQ2wOiNdEL5gXW9WFeM2","1DSMQnD-J1zkQOi751b1h7jwGrXLL8IFD",
+    "1DmDdPCb9Z6E__FNFE0U7CZ0CIukloP9Q","1EwiqsjWf5GpSfKIPkmJ7I0bHTDlOOgtq",
+    "1FO0gROEHSoF5Q7xc5SsXyEvy6pKrqcIx","1G5f09vhi2gcDiYyTcfLgjR7XzcmCERKs",
+    "1HRjUgmqGBmmbMFklU413FRo2XsS93qco","1Hw2C5XA0WWBQ4amqeTa0DAv8Nxlummft",
+    "1J0vzzEZcBrIsUxqz1XW9SJxWf5LikqUo","1JHbvnlGTuaDw95WgCmY9IOKImefwgqft",
+    "1JaFwmTZZInY55I9o5nLwx2YJS7KJ6BZf","1KsaGFaHfSSc_0m25fGqxf_yDaneDVRHS",
+    "1LM5jRSuT_RFz2pYk_4b-6LnVZSU_nA6i","1LStYfUL8Yca2iWdqTuz7b_OZLwezM0-p",
+    "1Lry4Pb0LQVTo1p1ZJLsq7eFtMv_B7QCY","1MgCcf7ddEfqbm4ChbpjZFsTWqwjo2fTs",
+    "1NKLIyNTXwRogT-XykxseDwgrgU8aRz93","1NWRFVNMsOnxQMilrdiFRHRmSWZ0mJyIJ",
+    "1OdmDURFKqxo1iRuvc8eVrsP4RCDRqimq","1OiHK3C922B0r4sbP1t81R7J_nG1WyAJ9",
+    "1PSSZmDIeUDRLVU9ZhiX4An19dtilSbtD","1PeLm23akCNXj03MoyNeZnu6Ypu1VyCKz",
+    "1QdZQ3EDjOb5sx7Zwpj_Jzq5yzWuDhHmg","1R7PgqJfH6JD5_21KwGq9zbB36jfh4ogL",
+    "1RFR801n-IiBTRTuBk6DnZGzDRzGd9l6U","1S0dWFuso3uvxbqd6Zj9Sb8xid3VgSTx9",
+    "1Sp7ErCn0scrcxtMWmjhKMswmIXz3T5VJ","1TB3iAsL5xZHuDmb_LoSTdOpDzz3Rd46P",
+    "1TD9EdQL-7RD1MEoBPfjUEDb1E3lOVJec","1VfxKBs2MnBw2e-lpAIzotqvPS9C4ODV8",
+    "1WQF3R8vvhdqXw7wzo305Trzr7lbFZfjq","1XAtkWfKwP03tQxUiz1rSm4WOvGfw2K1y",
+    "1XKav_cd9V8Hu0b2JcoTdUpljTPugKHdK","1XNe9aPMdohms8JIujx_nVUJsNdzJZHmW",
+    "1Y0x3Zzfnkmq9JsSIntXNtDHUw5ZXWt5G","1YfR_JYuPMYi0blZuSHH_8G2YLzmVYsba",
+    "1Z8_NDvU_aphR7cjZvxJaQgvSdWTu_bm0","1ZHbqxNTsUfIAZ_oy6oDQMMyPmp3chBA0",
+    "1_vnRCdZ02nbN5v0sbo3TOa7F8MBxqoFJ","1awi20D0yBzl5qkDKr37prFGcIFRVDktN",
+    "1b5jWGiVPu1P2cXFDmjilpZ2ZcW_Ow6Zw","1d3GvCp0i5oDxeZvWR5-wUPAN61Y3zI3D",
+    "1e_5j6ut6IDS5_RWcx7IW3y8os_oWexgM","1egf-przn8c1fLuMq48lw4uT9yf5WIzkp",
+    "1fpdqyCcb7SN6yDfr3UvBhnC6s9AwzbdC","1jcEK5_4LpTwkEv9UzoQ7FI8LA3lwByyr",
+    "1kjeltnI38QxyRahBbeXbcvtSvjJfUBqO","1l61afmAS625eLWecKj0uxa3dEGBRdTXK",
+    "1n8m_cimX9f9SHGCpjANy1J6QI-rnWF3a","1nD_hY89ohJLLD5qN1g_tgz_tFm3wqcrY",
+    "1piAEP2JU9cFbVLPICq1LUiZ7lKeNRDjb","1qjUivU6VbJHGDdfC8ssQ_dkSZ0iegmgv",
+    "1qmHU3ln7M0Mlt3DBRIzvJCEqolJYXbVm","1qqvN5Su8ywyKyrQihtZieL_37Mzyl3zm",
+    "1u0NFlt73DcwrM89h_KkIFi_0HunjhdaE","1uKJcV5Q-RPkcXHhyu2xOmLj5BUMMvyLW",
+    "1urHuLSnwmjAjiIBgbVJCW-c_vS-J12Jk","1v4zcJ1nUBs5pD_GQjmOD4VZWCh85MJk4",
+    "1v5z5zf_ho7exMtsxzYSl74PsW8enjFEl","1vPHDuC95vW1vLdOyw06Epmscrxw-Szew",
+    "1wZXQ42mCD7nPdgYAj2adSe84BTepLT0C","1xlKbMpCYydvbAF3Jo1SAR4UT5pn3dtoA",
+    "1xrQKH8SJje67wqMeqZgdeYBK_yxyv18L","1y3ir-KNiNnCgse3nO2YeCsb96yZWuZwK",
+    "1yDQGoUA91QrNvBW_XsxHzxQeSYxgJHYF","1yNp4TxfW-2t8uyRzMgMwSFskvO-UiW7h",
+    "1ygCHCB5QE0sOsnalPi8aKmpltokk5vsr","1yuWpkjt1Aehf31GzjgYxJqqvhl6xap1w"
+  ];
+
+  function imgUrl(id) {
+    return `https://drive.google.com/uc?export=view&id=${id}`;
+  }
+
+  // ── Build gallery
+  const grid = document.getElementById('galleryGrid');
+  const INITIAL_SHOW = 24;
+  let galleryExpanded = false;
+
+  photoIds.forEach((id, i) => {
+    const div = document.createElement('div');
+    div.className = 'g-thumb' + (i >= INITIAL_SHOW ? ' g-hidden' : '');
+    div.onclick = () => openLightbox(i);
+    const img = document.createElement('img');
+    img.src = imgUrl(id);
+    img.alt = `Views Galore photo ${i + 1}`;
+    img.loading = 'lazy';
+    div.appendChild(img);
+    grid.appendChild(div);
+  });
+
+  function toggleGallery() {
+    galleryExpanded = !galleryExpanded;
+    document.querySelectorAll('.g-hidden').forEach(el => el.style.display = galleryExpanded ? 'block' : 'none');
+    document.querySelectorAll('.g-thumb:nth-child(n+25)').forEach(el => {
+      el.classList.toggle('g-hidden', !galleryExpanded);
+    });
+    document.getElementById('galleryToggleBtn').textContent = galleryExpanded ? 'Show Fewer Photos' : 'View All 100 Photos';
+    // Re-apply hidden
+    if (!galleryExpanded) {
+      document.querySelectorAll('.g-thumb').forEach((el, i) => {
+        el.style.display = i >= INITIAL_SHOW ? 'none' : '';
+      });
+    } else {
+      document.querySelectorAll('.g-thumb').forEach(el => el.style.display = '');
+    }
+  }
+
+  // ── Lightbox
+  let currentIdx = 0;
+  function openLightbox(idx) {
+    currentIdx = idx;
+    const lb = document.getElementById('lightbox');
+    lb.classList.add('open');
+    updateLightbox();
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function updateLightbox() {
+    document.getElementById('lbImg').src = imgUrl(photoIds[currentIdx]);
+    document.getElementById('lbCounter').textContent = `${currentIdx + 1} / ${photoIds.length}`;
+  }
+  function lbNav(dir) {
+    currentIdx = (currentIdx + dir + photoIds.length) % photoIds.length;
+    updateLightbox();
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') lbNav(1);
+    if (e.key === 'ArrowLeft') lbNav(-1);
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // ── Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+  // ── Mobile nav
+  function openMobileNav()  { document.getElementById('mobileNav').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); document.body.style.overflow=''; }
+
+  // ── Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  revealEls.forEach(r => ro.observe(r));
+
+  // ── Booking form
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = today;
+  document.getElementById('checkout').min = today;
+  document.getElementById('checkin').addEventListener('change', function() {
+    document.getElementById('checkout').min = this.value;
+  });
+
+  function handleBooking(e) {
+    e.preventDefault();
+    const name     = document.getElementById('name').value;
+    const email    = document.getElementById('email').value;
+    const phone    = document.getElementById('phone').value;
+    const checkin  = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+    const guests   = document.getElementById('guests').value;
+    const message  = document.getElementById('message').value;
+    const subject  = encodeURIComponent('Booking Request – Views Galore Kleinmond');
+    const body     = encodeURIComponent(
+      `Hi Fanie,\n\nI would like to make a booking enquiry for Views Galore in Kleinmond.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nGuests: ${guests}\n\nMessage:\n${message}\n\nThank you!`
+    );
+    window.location.href = `mailto:sapk@mweb.co.za?subject=${subject}&body=${body}`;
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('bookingSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
